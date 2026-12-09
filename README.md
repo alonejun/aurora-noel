@@ -83,3 +83,28 @@ KV 是最终一致的，新生成的分享链接可能需要最多约 60 秒才�
 - Cormorant Garamond 与 Noto Serif SC 按 SIL Open Font License 分发，许可文件位于 `public/fonts/`
 - 手势识别使用 [MediaPipe Hands](https://developers.google.com/mediapipe)（Apache-2.0）
 - 默认音乐为外链 Ikson《Christmas》；外链不可用时播放项目内生成的《Silent Night》八音盒编曲
+
+## 模块入口
+
+- `/`：模块选择首页。
+- `/aurora-noel.html`：Aurora Noël 极光圣诞夜，页面内可返回项目首页。
+- `/christmas-tree.html`：独立圣诞树互动页面，支持 LOVE 键盘/屏幕控制，页面内可返回项目首页。
+- `/grand-luxury-tree/`：集成 Timo8848 的 MIT 开源粒子圣诞树；摄像头默认关闭，鼠标拖动旋转，`T` 聚合、`S` 散开。追加 `?camera=1` 可启用手势。
+
+Aurora Noël 保留摄像头手势功能；Grand Luxury Tree 默认只使用鼠标与键盘，追加 `?camera=1` 才会请求摄像头。公网部署需要 HTTPS（或 localhost）才能启用摄像头；仅通过公网 IP 的 HTTP 地址打开时，浏览器会限制 `getUserMedia`。
+
+
+## 集成模块
+
+- `/`：十三模块选择首页。
+- `/ai-gesture-christmas-tree/`：手势圣诞树静态互动页；不包含上游 Express 上传接口。
+- `/christmas-scene/`：雪岛圣诞微景观。
+- `/christmas-birthday-wonderland/`：圣诞生日奇境；分享接口复用站点 `/api/gift`。
+- `/valentines-day/`：情人节告白互动网页。
+- `/mothers-day/`：母亲节信件与虚拟花园互动。
+- `/mid-autumn/`：越南中秋花灯 WebGL 场景。
+- `/halloween/`：万圣节传送门互动场景。
+- `/gift-surprise/`：问答式互动礼物选择，心愿仅存本机浏览器。
+- `/fluid-art/`：WebGL 流体画布，可用鼠标或触屏作画。
+- `/memory-book/`：照片轮播、情书与本地便签互动。
+- 新增上游项目均为 MIT；源码、许可与来源记录在 `community/`，发布页面的许可与来源说明位于各自目录。

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写下心愿 · 互动礼物选择</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:"Comic Sans MS","Microsoft YaHei",sans-serif;color:#453343;background:linear-gradient(135deg,#ffecd2,#fcb69f)}
+    main{width:min(560px,100%);padding:34px;border-radius:28px;background:#fffaf4;box-shadow:0 18px 55px #8f465033}h1{margin-top:0;color:#e45d83}p{line-height:1.7}label{display:block;margin:20px 0 8px}input,textarea{width:100%;padding:13px;border:1px solid #edc5cf;border-radius:12px;font:inherit}textarea{min-height:140px;resize:vertical}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button,a{border:0;border-radius:999px;background:#ed6b8e;color:white;padding:12px 18px;font:inherit;text-decoration:none;cursor:pointer}.secondary{background:#946b83}.notice{min-height:1.5em;color:#347855}.source-credit{font-size:12px;color:#8a7782;margin-top:22px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>给你留一张心愿卡 ✨</h1>
+    <p>写下你想要的礼物或一句悄悄话。为了让这个页面可以纯静态运行，内容只保存在当前浏览器，不会发送到服务器。</p>
+    <form id="wish-form">
+      <label for="nickname">昵称（可选）</label>
+      <input id="nickname" maxlength="40" autocomplete="nickname" placeholder="怎么称呼你？">
+      <label for="wish">你的心愿</label>
+      <textarea id="wish" maxlength="1000" required placeholder="把想说的话写在这里"></textarea>
+      <div class="buttons"><button type="submit">保存在本机</button><button class="secondary" type="button" id="copy">复制心愿</button><a class="secondary" href="./">返回开场</a></div>
+    </form>
+    <p class="notice" id="notice" aria-live="polite"></p>
+    <p class="source-credit">互动礼物选择 · 基于 Pinak.io 的 MIT 开源项目</p>
+  </main>
+  <script>
+    const nickname = document.getElementById('nickname');
+    const wish = document.getElementById('wish');
+    const notice = document.getElementById('notice');
+    const saved = JSON.parse(localStorage.getItem('aurora-gift-wish') || '{}');
+    nickname.value = saved.nickname || '';
+    wish.value = saved.wish || '';
+    document.getElementById('wish-form').addEventListener('submit', event => {
+      event.preventDefault();
+      localStorage.setItem('aurora-gift-wish', JSON.stringify({nickname:nickname.value.trim(), wish:wish.value.trim()}));
+      notice.textContent = '已保存在此浏览器。只有当前设备能看到这份心愿。';
+    });
+    document.getElementById('copy').addEventListener('click', async () => {
+      const text = [nickname.value.trim(), wish.value.trim()].filter(Boolean).join('：');
+      try { await navigator.clipboard.writeText(text); notice.textContent = '已复制到剪贴板。'; }
+      catch { wish.select(); notice.textContent = '浏览器未开放剪贴板权限，请长按或按 Ctrl+C 复制。'; }
+    });
+  </script>
+</body>
+</html>

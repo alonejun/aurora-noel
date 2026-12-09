@@ -1,4 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 
-export default defineConfig({ base: './', plugins: [react()] })
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        auroraNoel: fileURLToPath(new URL('./aurora-noel.html', import.meta.url)),
+      },
+    },
+  },
+})

@@ -1,15 +1,132 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#06111c" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
-    <meta name="description" content="在极光下点亮你的圣诞树，收藏属于你的冬夜回忆。" />
-    <title>Merry Christmas</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071018">
+  <meta name="description" content="选择 Aurora Noël 或圣诞树互动体验。">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <title>冬日圣诞体验</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif; background: #071018; color: #f8f2e8; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; overflow-x: hidden; background: radial-gradient(ellipse at 50% -15%, #27414b 0, transparent 55%), radial-gradient(ellipse at 90% 100%, #3e2420 0, transparent 38%), #071018; }
+    main { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: clamp(64px, 12vh, 120px) 0 52px; }
+    .eyebrow { color: #d7bd8a; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; }
+    h1 { margin: 18px 0 12px; font-family: Georgia, "Noto Serif SC", serif; font-size: clamp(36px, 7vw, 66px); font-weight: 400; letter-spacing: .02em; }
+    .intro { max-width: 580px; margin: 0; color: #b9c2c3; line-height: 1.8; }
+    .modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 48px; }
+    .module { position: relative; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; border: 1px solid #d7bd8a33; border-radius: 18px; overflow: hidden; color: inherit; text-decoration: none; background: linear-gradient(145deg, #18303aee, #101a23ee 62%, #281b1aee); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .module::before { content: ""; position: absolute; width: 230px; height: 230px; right: -50px; top: -76px; border: 1px solid #d7bd8a2b; border-radius: 50%; box-shadow: 0 0 0 24px #d7bd8a0b, 0 0 0 48px #d7bd8a08; }
+    .module:hover, .module:focus-visible { transform: translateY(-4px); border-color: #d7bd8a99; box-shadow: 0 16px 50px #0006; outline: none; }
+    .number { margin-bottom: auto; color: #d7bd8a; font-size: 12px; letter-spacing: .2em; }
+    .festival-heading { grid-column: 1 / -1; margin: 12px 0 -4px; color: #d7bd8a; font-size: 15px; font-weight: 500; letter-spacing: .12em; }
+    h2 { position: relative; margin: 34px 0 9px; font-family: Georgia, "Noto Serif SC", serif; font-size: clamp(26px, 4vw, 36px); font-weight: 400; }
+    .description { position: relative; margin: 0; color: #c4cbca; line-height: 1.7; }
+    .enter { position: relative; align-self: flex-start; margin-top: 22px; color: #e6c98f; font-size: 13px; letter-spacing: .08em; }
+    footer { margin-top: 36px; color: #738186; font-size: 12px; }
+    @media (max-width: 680px) { main { width: min(100% - 28px, 520px); padding-top: 58px; } .modules { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; } .module { min-height: 220px; padding: 24px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">互动灵感合集</p>
+    <h1>选择一段互动体验</h1>
+    <p class="intro">从节日场景、浪漫告白到自由创作，挑选一段互动体验。</p>
+    <section class="modules" aria-label="圣诞体验模块">
+      <h3 class="festival-heading">圣诞与冬日</h3>
+      <a class="module" href="./aurora-noel.html">
+        <span class="number">01 / AURORA NOËL</span>
+        <h2>极光圣诞夜</h2>
+        <p class="description">在雪夜中布置圣诞树、回忆相册与祝福，体验实时 3D 场景。</p>
+        <span class="enter">进入体验　→</span>
+      </a>
+      <a class="module" href="./christmas-tree.html">
+        <span class="number">02 / CHRISTMAS TREE</span>
+        <h2>圣诞树互动</h2>
+        <p class="description">按 LOVE 键或点击屏幕按钮，切换主题、聚散、聚焦照片与展示祝福信。</p>
+        <span class="enter">进入体验　→</span>
+      </a>
+      <a class="module" href="./grand-luxury-tree/">
+        <span class="number">03 / GRAND LUXURY TREE</span>
+        <h2>粒子圣诞树</h2>
+        <p class="description">MIT 开源互动模块。摄像头默认关闭，拖动旋转，按 T / S 聚散切换。</p>
+        <span class="enter">打开模块 →</span>
+      </a>
+
+      <a class="module" href="./ai-gesture-christmas-tree/">
+        <span class="number">04 / AI GESTURE TREE</span>
+        <h2>手势互动圣诞树</h2>
+        <p class="description">摄像头识别手势，也可上传本地照片并用鼠标互动。</p>
+        <span class="enter">进入体验 →</span>
+      </a>
+      <a class="module" href="./christmas-scene/">
+        <span class="number">05 / COZY CHRISTMAS SCENE</span>
+        <h2>雪岛圣诞微景观</h2>
+        <p class="description">探索可旋转缩放的 3D 雪岛，点击场景中的物件触发互动。</p>
+        <span class="enter">进入体验 →</span>
+      </a>
+      <a class="module" href="./christmas-birthday-wonderland/">
+        <span class="number">06 / BIRTHDAY WONDERLAND</span>
+        <h2>圣诞生日奇境</h2>
+        <p class="description">切换圣诞树与生日蛋糕主题，添加照片、音乐和祝福并分享。</p>
+        <span class="enter">进入体验 →</span>
+      </a>
+
+      <h3 class="festival-heading">情人节</h3>
+      <a class="module" href="./valentines-day/">
+        <span class="number">07 / VALENTINE'S DAY</span>
+        <h2>情人节互动信</h2>
+        <p class="description">互动告白、情书和礼物动画，独立运行，无需后端。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+      <h3 class="festival-heading">母亲节</h3>
+      <a class="module" href="./mothers-day/">
+        <span class="number">08 / MOTHER'S DAY</span>
+        <h2>给妈妈的信</h2>
+        <p class="description">打开信封、种下虚拟花朵，再用拥抱和祝福完成互动。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+      <h3 class="festival-heading">中秋节</h3>
+      <a class="module" href="./mid-autumn/">
+        <span class="number">09 / MID-AUTUMN</span>
+        <h2>月下花灯</h2>
+        <p class="description">越南中秋主题的 WebGL 花灯场景，带程序化音乐与许愿互动。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+      <h3 class="festival-heading">万圣节</h3>
+      <a class="module" href="./halloween/">
+        <span class="number">10 / HALLOWEEN</span>
+        <h2>幽灵之门</h2>
+        <p class="description">打开传送门，体验飞蝠、南瓜、迷雾和音效构成的万圣夜。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+
+      <h3 class="festival-heading">浪漫互动</h3>
+      <a class="module" href="./gift-surprise/">
+        <span class="number">11 / GIFT SURPRISE</span>
+        <h2>互动礼物选择</h2>
+        <p class="description">用可爱的问答和趣味选择开启一份小惊喜；自定义心愿保存在当前浏览器。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+      <h3 class="festival-heading">自由创作</h3>
+      <a class="module" href="./fluid-art/">
+        <span class="number">12 / FLUID ART</span>
+        <h2>流体光影</h2>
+        <p class="description">用鼠标或手指在画布上绘制烟雾和彩色流体，实时生成绚丽的 WebGL 光影。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+
+      <h3 class="festival-heading">陪伴时光</h3>
+      <a class="module" href="./memory-book/">
+        <span class="number">13 / MEMORY BOOK</span>
+        <h2>我们的回忆册</h2>
+        <p class="description">翻看照片、记录喜欢彼此的理由、写下一封信；照片示例可替换为自己的本地图片。</p>
+        <span class="enter">打开体验 →</span>
+      </a>
+    </section>
+    <footer>每个模块独立运行，可从各自页面返回此入口。</footer>
+  </main>
+</body>
 </html>
