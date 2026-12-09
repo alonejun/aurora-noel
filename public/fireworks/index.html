@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060d">
+  <title>烟花许愿夜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif; background: #05060d; color: #f4efe6; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    #fireworks { position: fixed; inset: 0; cursor: crosshair; }
+    .panel {
+      position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      width: min(560px, calc(100% - 32px)); padding: 16px 18px; text-align: center;
+      border: 1px solid rgba(244, 239, 230, 0.16); border-radius: 16px;
+      background: rgba(8, 10, 20, 0.62); backdrop-filter: blur(10px);
+      transition: opacity .5s ease; user-select: none;
+    }
+    .panel.is-quiet { opacity: 0; pointer-events: none; }
+    .panel h1 { margin: 0 0 6px; font-family: Georgia, "Noto Serif SC", serif; font-weight: 400; font-size: clamp(22px, 4vw, 30px); letter-spacing: .08em; }
+    .panel p { margin: 0; color: #b9bfcf; font-size: 14px; line-height: 1.7; }
+    .panel .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .panel button {
+      padding: 9px 16px; border: 1px solid rgba(244, 239, 230, 0.28); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); color: #f4efe6; font: 14px/1 inherit; cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .panel button:hover, .panel button:focus-visible { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.6); outline: none; }
+    .back-home {
+      position: fixed; left: 16px; top: 16px; z-index: 10; padding: 8px 14px;
+      border: 1px solid rgba(244, 239, 230, 0.22); border-radius: 999px;
+      background: rgba(8, 10, 20, 0.5); color: #e8e4dc; font-size: 14px; text-decoration: none;
+      backdrop-filter: blur(6px);
+    }
+    .back-home:hover, .back-home:focus-visible { border-color: #fff; color: #fff; outline: none; }
+    @media (prefers-reduced-motion: reduce) { .panel { transition-duration: .01ms; } }
+  </style>
+</head>
+<body>
+  <div id="fireworks" aria-label="烟花画布，点击任意位置燃放"></div>
+
+  <div class="panel" id="panel">
+    <h1>烟花许愿夜</h1>
+    <p>点击夜空任意位置燃放一朵烟花，也可以拖动鼠标划出一串。写下一个愿望，再点燃它。</p>
+    <div class="row">
+      <input id="wish" type="text" maxlength="12" placeholder="写下一个愿望（最多 12 字）"
+             aria-label="写下愿望"
+             style="flex: 1 1 200px; min-width: 0; padding: 9px 14px; border: 1px solid rgba(244,239,230,.28); border-radius: 999px; background: rgba(255,255,255,.06); color: #fff; font: 14px/1.2 inherit; outline: none;">
+      <button id="launch" type="button">点燃愿望</button>
+      <button id="burst" type="button">连放十朵</button>
+      <button id="clear" type="button">清空夜空</button>
+    </div>
+  </div>
+
+  <a class="back-home" href="../">← 返回合集</a>
+
+  <script src="vendor/fireworks.umd.js"></script>
+  <script>
+    (function () {
+      const container = document.getElementById('fireworks');
+      const panel = document.getElementById('panel');
+      const wishInput = document.getElementById('wish');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // UMD 构建把构造函数挂在命名空间上：window.Fireworks.Fireworks
+      const FireworksCtor = (typeof Fireworks !== 'undefined' && Fireworks.Fireworks) ? Fireworks.Fireworks : Fireworks;
+      const app = new FireworksCtor(container, {
+        hue: { min: 0, max: 360 },
+        rocketsPoint: { min: 5, max: 95 },
+        opacity: 0.5,
+        acceleration: 1.02,
+        friction: 0.97,
+        gravity: 1.4,
+        particles: 70,
+        explosion: 6,
+        mouse: { click: true, move: reduceMotion ? false : true, max: 3 },
+        sound: { enabled: false },
+        delay: { min: 30, max: 60 },
+        brightness: { min: 50, max: 80 },
+        decay: { min: 0.015, max: 0.03 },
+        flickering: 50,
+        intensity: 30,
+        traceSpeed: 2,
+        lineWidth: { explosion: { min: 1, max: 3 }, trace: { min: 1, max: 2 } },
+        lineStyle: 'round',
+        autoresize: true,
+      });
+      app.start();
+
+      let hideTimer = 0;
+      function quietSoon() {
+        window.clearTimeout(hideTimer);
+        panel.classList.remove('is-quiet');
+        hideTimer = window.setTimeout(function () { panel.classList.add('is-quiet'); }, 5000);
+      }
+      quietSoon();
+      document.addEventListener('pointerdown', quietSoon);
+
+      document.getElementById('launch').addEventListener('click', function () {
+        const wish = wishInput.value.trim();
+        app.launch(1);
+        if (!wish) return;
+        const ghost = document.createElement('div');
+        ghost.textContent = wish;
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.style.cssText = 'position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);pointer-events:none;' +
+          'font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(28px,6vw,56px);letter-spacing:.14em;color:#fff;' +
+          'text-shadow:0 0 24px rgba(255,214,150,.9),0 0 60px rgba(255,170,90,.6);opacity:0;transition:opacity 1s ease;';
+        document.body.appendChild(ghost);
+        requestAnimationFrame(function () { ghost.style.opacity = '1'; });
+        window.setTimeout(function () { ghost.style.opacity = '0'; }, 2600);
+        window.setTimeout(function () { ghost.remove(); }, 3800);
+        wishInput.value = '';
+      });
+
+      document.getElementById('burst').addEventListener('click', function () {
+        for (let i = 0; i < 10; i++) window.setTimeout(function () { app.launch(1); }, i * 180);
+      });
+
+      document.getElementById('clear').addEventListener('click', function () { app.clear(); });
+    })();
+  </script>
+</body>
+</html>
